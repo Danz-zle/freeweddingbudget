@@ -426,10 +426,10 @@ test('two-currency guide recomputes from its worksheet and is listed everywhere'
   assert.match(html, /1\.2776/);
   const hub = read('blog.html');
   assert.ok(hub.includes('href="/' + slug + '" class="premium-blog-card"'));
-  assert.equal((hub.match(/"@type":"ListItem"/g) || []).length, 19);
+  assert.equal((hub.match(/"@type":"ListItem"/g) || []).length, 20);
   const imgs = [...hub.matchAll(/class="premium-blog-card"[^>]*>\s*<img src="([^"?]+)/g)].map(m => m[1]);
-  assert.equal(imgs.length, 19);
-  assert.equal(new Set(imgs).size, 19);
+  assert.equal(imgs.length, 20);
+  assert.equal(new Set(imgs).size, 20);
   assert.ok(read('author.html').includes('href="/' + slug + '"'));
   assert.ok(read('sitemap.xml').includes('<loc>https://freeweddingbudget.com/' + slug + '</loc><lastmod>2026-11-08</lastmod>'));
 });
@@ -613,4 +613,62 @@ test('catering for 50 guests guide matches its worksheet and cites dated sources
   assert.equal(5 * 50, 250);
   assert.equal(18 * 50, 900);
   assert.equal(60 * 50, 3000);
+});
+
+test('Hong Kong banquet guide matches its worksheet and cites dated sources', () => {
+  const slug = 'blog-hong-kong-wedding-banquet-costs';
+  const html = read(slug + '.html');
+  assert.match(html, /"datePublished":"2026-12-03"/);
+  assert.match(html, /Written by <a href="\/author">Dan Liu<\/a>/);
+  assert.match(html, /<section aria-labelledby="guideSources">/);
+  const sources = html.split('<section aria-labelledby="guideSources">')[1];
+  assert.ok((sources.match(/href="https:\/\//g) || []).length >= 5);
+  assert.ok(html.includes('December 3, 2026'));
+  assert.ok((html.match(/href="\/planner/g) || []).length <= 2);
+  const words = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  assert.ok(words >= 1200, 'guide length ' + words);
+  const hub = read('blog.html');
+  assert.ok(hub.includes('href="/' + slug + '" class="premium-blog-card"'));
+  assert.ok(read('author.html').includes('href="/' + slug + '"'));
+  assert.ok(read('sitemap.xml').includes('<loc>https://freeweddingbudget.com/' + slug + '</loc><lastmod>2026-12-03</lastmod>'));
+  assert.ok(html.includes('/hong-kong-banquet-price-lists.csv'));
+  const { header, rows } = csv('hong-kong-banquet-price-lists.csv');
+  assert.equal(rows.length, 5);
+  const col = name => header.indexOf(name);
+  const round = x => Math.round((x + Number.EPSILON) * 100) / 100;
+  for (const r of rows) {
+    const price = +r[col('Printed price per table (HK$)')], tables = +r[col('Tables')], total = +r[col('Total (HK$)')];
+    const perTable = +r[col('Per table with service (HK$)')];
+    if (r[col('Service charge printed')] === 'added') {
+      assert.equal(round(price * tables), +r[col('Subtotal before service (HK$)')]);
+      assert.equal(round(price * tables * 0.1), +r[col('Service charge 10% (HK$)')]);
+      assert.equal(round(price * tables * 1.1), total);
+      assert.equal(round(price * 1.1), perTable);
+    } else {
+      assert.equal(price * tables, total);
+      assert.equal(price, perTable);
+      assert.equal(round(total / 1.1), +r[col('Subtotal before service (HK$)')]);
+    }
+    const g10 = r[col('Per guest at 10 per table (HK$)')];
+    if (g10) assert.equal(round(perTable / 10), +g10);
+    assert.equal(round(perTable / 12), +r[col('Per guest at 12 per table (HK$)')]);
+  }
+  for (const figure of ['HK$162,800.00', 'HK$216,568.00', 'HK$172,568.00', 'HK$178,068.00', 'HK$79,880.00', 'HK$72,618.18', 'HK$16,280.00', 'HK$21,656.80', 'HK$17,256.80', 'HK$17,806.80', 'HK$1,628.00', 'HK$1,356.67', 'HK$271.33', 'HK$1,804.73', 'HK$1,725.68', 'HK$1,438.07', 'HK$1,483.90', 'HK$798.80', 'HK$665.67', 'HK$173,254.40', 'HK$86,284.00', 'HK$19,360.00', 'HK$3,080.00', 'HK$30,800.00', 'HK$495.00', 'HK$275.00', 'HK$25,704.80', 'HK$205,638.40', 'HKD 3,312', 'HKD 1,312']) assert.ok(html.includes(figure), figure);
+  assert.equal(round(16280 / 10 - 16280 / 12), 271.33);
+  assert.equal(round((16280 / 10) / (16280 / 12)), 1.2);
+  assert.equal(round(21656.8 * 8), 173254.4);
+  assert.equal(round(17256.8 * 5), 86284);
+  assert.equal(round((14800 + 2800) * 1.1), 19360);
+  assert.equal(round(2800 * 1.1), 3080);
+  assert.equal(round(450 * 1.1), 495);
+  assert.equal(round(250 * 1.1), 275);
+  assert.equal(round((19688 + 3680) * 1.1), 25704.8);
+  assert.equal(round((19688 + 3680) * 1.1 * 8), 205638.4);
+  assert.equal(14800 - 11800, 3000);
+  assert.equal(19688 - 16088, 3600);
+  assert.equal(15688 - 12688, 3000);
+  assert.equal(19000 - 15688, 3312);
+  assert.equal(14000 - 12688, 1312);
+  assert.equal(320 * 12, 3840);
+  assert.equal(320 * 10, 3200);
 });
