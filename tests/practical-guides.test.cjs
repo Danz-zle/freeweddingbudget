@@ -216,10 +216,10 @@ test('every monetized guide carries the AdSense publisher code', () => {
 test('sitemap lastmod dates match the November restructure', () => {
   const sitemap = read('sitemap.xml');
   const expectedDates = {
-    '': '2026-11-08',
+    '': '2026-12-16',
     planner: '2026-11-06',
     blog: '2026-11-06',
-    author: '2026-11-08',
+    author: '2026-12-16',
     'blog-vendor-quotes': '2026-11-06',
     ...Object.fromEntries(Object.keys(guides).map(slug => [slug, revisedNov16.has(slug) ? '2026-11-16' : revisedNov8.has(slug) ? '2026-11-08' : '2026-11-06']))
   };
@@ -325,7 +325,7 @@ test('Singapore banquet guide matches its worksheet and cites dated sources', ()
   const hub = read('blog.html');
   assert.ok(hub.includes('href="/' + slug + '" class="premium-blog-card"'));
   assert.ok(read('author.html').includes('href="/' + slug + '"'));
-  assert.ok(read('sitemap.xml').includes('<loc>https://freeweddingbudget.com/' + slug + '</loc><lastmod>2026-11-06</lastmod>'));
+  assert.ok(read('sitemap.xml').includes('<loc>https://freeweddingbudget.com/' + slug + '</loc><lastmod>2026-12-16</lastmod>'));
   const { rows } = csv('singapore-banquet-price-comparison.csv');
   assert.equal(rows.length, 13);
   for (const r of rows) {
@@ -573,33 +573,34 @@ test('catering for 50 guests guide matches its worksheet and cites dated sources
   const hub = read('blog.html');
   assert.ok(hub.includes('href="/' + slug + '" class="premium-blog-card"'));
   assert.ok(read('author.html').includes('href="/' + slug + '"'));
-  assert.ok(read('sitemap.xml').includes('<loc>https://freeweddingbudget.com/' + slug + '</loc><lastmod>2026-11-26</lastmod>'));
+  assert.ok(read('sitemap.xml').includes('<loc>https://freeweddingbudget.com/' + slug + '</loc><lastmod>2026-12-16</lastmod>'));
   assert.ok(html.includes('/catering-50-guests-price-lists.csv'));
   const { header, rows } = csv('catering-50-guests-price-lists.csv');
   assert.equal(rows.length, 5);
   const col = name => header.indexOf(name);
   const round = x => Math.round((x + Number.EPSILON) * 100) / 100;
   for (const r of rows) {
-    const guests = +r[col('Guests')], price = +r[col('Price per guest ($)')], sub = +r[col('Menu subtotal ($)')];
+    const guests = +r[col('Guests')], price = +r[col('Price per guest')], sub = +r[col('Menu subtotal')];
     assert.equal(guests * price, sub);
     const rate = r[col('Charge rate (%)')];
-    const total = +r[col('Total before tax ($)')];
+    const total = +r[col('Total before tax')];
     if (rate) {
       const charge = round(sub * +rate / 100);
-      assert.equal(charge, +r[col('Charge amount ($)')]);
+      assert.equal(charge, +r[col('Charge amount')]);
       assert.equal(round(sub + charge), total);
     } else {
       assert.equal(sub, total);
     }
-    assert.equal(round(total / guests), +r[col('Per guest before tax ($)')]);
+    assert.equal(round(total / guests), +r[col('Per guest before tax')]);
     const tax = r[col('Tax rate (%)')];
     if (tax) {
-      const charge = +r[col('Charge amount ($)')];
-      assert.equal(round(sub * (1 + +tax / 100) + charge + 1e-9), +r[col('Total if tax applies to the food only ($)')]);
-      assert.equal(round((sub + charge) * (1 + +tax / 100) + 1e-9), +r[col('Total if tax applies to the food and the charge ($)')]);
+      const charge = +r[col('Charge amount')];
+      assert.equal(round(sub * (1 + +tax / 100) + charge + 1e-9), +r[col('Total if tax applies to the food only')]);
+      assert.equal(round((sub + charge) * (1 + +tax / 100) + 1e-9), +r[col('Total if tax applies to the food and the charge')]);
     }
   }
-  for (const figure of ['$8,450.00', '$1,521.00', '$9,971.00', '$199.42', '$11,069.50', '$11,267.23', '$197.73', '$4,900.00', '$1,274.00', '$6,174.00', '$123.48', '$5,400.00', '$1,242.00', '$6,642.00', '$132.84', '$11,500.00', '$8,680.00', '$56.40', '$2,820.00', '$8,700.00', '$225', '$4.50', '$3.00', '$7,900', '$9,954.00']) assert.ok(html.includes(figure), figure);
+  for (const figure of ['CAD 8,450.00', 'CAD 1,521.00', 'CAD 9,971.00', 'CAD 199.42', 'CAD 11,069.50', 'CAD 11,267.23', 'CAD 197.73', 'USD 4,900.00', 'USD 1,274.00', 'USD 6,174.00', 'USD 123.48', 'USD 5,400.00', 'USD 1,242.00', 'USD 6,642.00', 'USD 132.84', 'USD 11,500.00', 'USD 8,680.00', 'USD 56.40', 'USD 2,820.00', 'CAD 8,700.00', 'USD 225', 'USD 4.50', 'USD 3.00', 'USD 7,900', 'USD 9,954.00']) assert.ok(html.includes(figure), figure);
+  assert.ok(!/\$\d/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), 'bare $ amounts remain; label CAD or USD');
   assert.equal(round(11267.23 - 11069.5), 197.73);
   assert.equal(150 * 1.5, 225);
   assert.equal(225 / 50, 4.5);
