@@ -20,6 +20,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Wedding Budget Planner","url":"https://freeweddingbudget.com/","logo":"https://freeweddingbudget.com/favicon.ico","contactPoint":[{"@type":"ContactPoint","contactType":"support","email":"liubigcow@yahoo.com"}]}</script>
   <link rel="stylesheet" href="/style.css?v=2.0.0">
   <link rel="stylesheet" href="/content-v2.css?v=2.0.6">
+  <link rel="stylesheet" href="/mini-calc.css?v=20261226">
+  <script defer src="/mini-calc.js?v=20261226"></script>
 </head>
 <body class="landing-page">
   <header class="top-nav">
@@ -39,7 +41,7 @@
     <section class="content-page-hero landing-hero">
       <span class="content-kicker">Free browser-based planning tool</span>
       <h1>Plan the full cost of your wedding</h1>
-      <p class="landing-positioning">Wedding banquet prices in Singapore, Hong Kong and Taiwan are quoted per table, plus 10%, plus-plus, with minimum spends hidden in the fine print. I read the published price lists line by line, do the arithmetic, and show what a table really costs — then give you a free planner to track your own quotes the same way.</p>
+      <p class="landing-positioning">Wedding banquet prices in Singapore, Hong Kong and Taiwan are quoted per table, plus 10%, plus-plus, with minimum spends hidden in the fine print. This site reads the published price lists line by line, does the arithmetic, and shows what a table really costs — then gives you a free planner to track your own quotes the same way.</p>
       <p>Wedding Budget Planner helps couples set category limits, compare the full cost of vendor quotes, track payments, test different guest counts and download planning reports. It is free, requires no account and saves your plan only in your browser, not on a server.</p>
       <p>Start with your total budget, then record what each vendor will actually cost after required fees, delivery, rentals, likely overtime and tax. Deposits and later payments remain connected to the original commitment, so the same cost is not counted twice.</p>
       <div class="landing-hero-actions">
@@ -48,12 +50,30 @@
       </div>
     </section>
 
+        <section class="mini-calc" data-mini-calc="banquet" aria-labelledby="calcHome">
+          <h2 id="calcHome">What does a banquet table really cost?</h2>
+          <p>Hotels print one price per table, then add service charge and sometimes tax. Type the numbers from your quote and see the real total.</p>
+          <div class="mini-calc-presets" role="group" aria-label="Set the charges by place">Set the charges for: <button type="button" data-service="10" data-tax="9" aria-pressed="true">Singapore ++</button><button type="button" data-service="10" data-tax="0" aria-pressed="false">Hong Kong +10%</button><button type="button" data-service="10" data-tax="0" aria-pressed="false">Taiwan +10%</button></div>
+          <form>
+            <label>Price per table<input type="number" name="price" value="1888" min="0" step="any" inputmode="decimal"></label>
+            <label>Tables you need<input type="number" name="tables" value="20" min="0" step="1" inputmode="decimal"></label>
+            <label>Minimum tables<input type="number" name="minimum" value="20" min="0" step="1" inputmode="decimal"></label>
+            <label>Guests per table<input type="number" name="seats" value="10" min="0" step="1" inputmode="decimal"></label>
+            <label>Service charge %<input type="number" name="service" value="10" min="0" step="any" inputmode="decimal"></label>
+            <label>Tax %<input type="number" name="tax" value="9" min="0" step="any" inputmode="decimal"></label>
+          </form>
+          <div class="mini-calc-answer" aria-live="polite">
+            <p class="mini-calc-total">Real total <strong data-out="total">45,274.24</strong></p>
+            <dl><dt>Tables you pay for</dt><dd data-out="billed">20</dd><dt>What the price list suggests</dt><dd data-out="headline">37,760.00</dd><dt>Extra on top</dt><dd data-out="extra">7,514.24</dd><dt>Real cost per table you need</dt><dd data-out="perTable">2,263.71</dd><dt>Real cost per guest</dt><dd data-out="perGuest">226.37</dd></dl>
+          </div>
+          <p class="mini-calc-note">It starts with a published example: the S$1,888++ weekday price from Amara Singapore's list, explained in the <a href="/blog-singapore-wedding-banquet-costs">Singapore guide</a>. The rates are starting points, so use the ones on your own quote. See also the <a href="/blog-hong-kong-wedding-banquet-costs">Hong Kong</a> and <a href="/blog-taiwan-wedding-banquet-costs">Taiwan</a> guides, or the <a href="/blog-catering-budget-guide">catering calculator</a> for a price per guest. If you need fewer tables than the minimum, the calculator charges the minimum, which is how a table guarantee usually works. Ask your venue. Drinks, corkage and minimum spends are not included. Nothing you type is saved or sent.</p>
+        </section>
     <div class="main-grid landing-grid">
       <article class="card landing-content">
         <section>
           <h2>Why I built it</h2>
           <p>I am an independent site builder, not a wedding professional. I have been married for over ten years, and I built this planner as a project to make the full cost of vendor quotes easier to compare.</p>
-          <p>Several guides now compare real published fee pages and hotel price lists. Each links to its source, gives the date I read it, and labels fictional examples as fictional.</p>
+          <p>Several guides now compare real published fee pages and hotel price lists. Each links to its source, gives the date it was read, and labels fictional examples as fictional. An AI assistant helps with the reading and the arithmetic; the <a href="/author">author page</a> explains how.</p>
         </section>
 
         <section>
