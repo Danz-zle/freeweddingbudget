@@ -54,9 +54,9 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 // Guides that received a cited public-sources section on 2026-11-06 carry that modified date.
 const revisedNov6 = new Set(['blog-hidden-costs', 'blog-catering-budget-guide', 'blog-venue-cost-checklist', 'blog-average-cost-2026', 'blog-planning-timeline', 'blog-create-budget', 'blog-50-vs-100-guests', 'blog-spend-vs-save', 'blog-diy-decor']);
 const revisedNov8 = new Set(['blog-average-cost-2026', 'blog-50-vs-100-guests', 'blog-create-budget', 'blog-diy-decor', 'blog-spend-vs-save']);
-const revisedNov16 = new Set(['blog-catering-budget-guide']);
-const modifiedIso = slug => revisedNov16.has(slug) ? '2026-11-16' : revisedNov8.has(slug) ? '2026-11-08' : revisedNov6.has(slug) ? '2026-11-06' : '2026-10-04';
-const modifiedText = slug => revisedNov16.has(slug) ? 'November 16, 2026' : revisedNov8.has(slug) ? 'November 8, 2026' : revisedNov6.has(slug) ? 'November 6, 2026' : 'October 4, 2026';
+const revisedDec26 = new Set(['blog-catering-budget-guide']);
+const modifiedIso = slug => revisedDec26.has(slug) ? '2026-12-26' : revisedNov8.has(slug) ? '2026-11-08' : revisedNov6.has(slug) ? '2026-11-06' : '2026-10-04';
+const modifiedText = slug => revisedDec26.has(slug) ? 'December 26, 2026' : revisedNov8.has(slug) ? 'November 8, 2026' : revisedNov6.has(slug) ? 'November 6, 2026' : 'October 4, 2026';
 for (const [slug, fixture] of Object.entries(guides)) {
   const html = read(slug + '.html');
   test(slug + ': revision metadata and original canonical', () => {
@@ -196,9 +196,9 @@ test('guide hub titles, links and dates match the reviewed guides', () => {
   }
   assert.equal((hub.match(/Checklist and worked example • Updated October 4, 2026/g) || []).length, 9 - revisedNov6.size);
   // blog-vendor-quotes is outside the nine-guide fixture but shares the hub and was also revised on 2026-11-06.
-  assert.equal((hub.match(/Checklist and worked example • Updated November 6, 2026/g) || []).length, revisedNov6.size + 1 - revisedNov8.size - revisedNov16.size);
+  assert.equal((hub.match(/Checklist and worked example • Updated November 6, 2026/g) || []).length, revisedNov6.size + 1 - revisedNov8.size - revisedDec26.size);
   assert.equal((hub.match(/Checklist and worked example • Updated November 8, 2026/g) || []).length, revisedNov8.size);
-  assert.equal((hub.match(/Checklist and worked example • Updated November 16, 2026/g) || []).length, revisedNov16.size);
+  assert.equal((hub.match(/Checklist and worked example • Updated December 26, 2026/g) || []).length, revisedDec26.size);
   assert.ok(!hub.includes('Updated October 1, 2026'));
 });
 
@@ -216,12 +216,12 @@ test('every monetized guide carries the AdSense publisher code', () => {
 test('sitemap lastmod dates match the November restructure', () => {
   const sitemap = read('sitemap.xml');
   const expectedDates = {
-    '': '2026-12-16',
+    '': '2026-12-26',
     planner: '2026-11-06',
     blog: '2026-11-06',
-    author: '2026-12-16',
+    author: '2026-12-26',
     'blog-vendor-quotes': '2026-11-06',
-    ...Object.fromEntries(Object.keys(guides).map(slug => [slug, revisedNov16.has(slug) ? '2026-11-16' : revisedNov8.has(slug) ? '2026-11-08' : '2026-11-06']))
+    ...Object.fromEntries(Object.keys(guides).map(slug => [slug, revisedDec26.has(slug) ? '2026-12-26' : revisedNov8.has(slug) ? '2026-11-08' : '2026-11-06']))
   };
   for (const [slug, date] of Object.entries(expectedDates)) {
     const url = 'https://freeweddingbudget.com/' + slug;
@@ -325,7 +325,7 @@ test('Singapore banquet guide matches its worksheet and cites dated sources', ()
   const hub = read('blog.html');
   assert.ok(hub.includes('href="/' + slug + '" class="premium-blog-card"'));
   assert.ok(read('author.html').includes('href="/' + slug + '"'));
-  assert.ok(read('sitemap.xml').includes('<loc>https://freeweddingbudget.com/' + slug + '</loc><lastmod>2026-12-16</lastmod>'));
+  assert.ok(read('sitemap.xml').includes('<loc>https://freeweddingbudget.com/' + slug + '</loc><lastmod>2026-12-26</lastmod>'));
   const { rows } = csv('singapore-banquet-price-comparison.csv');
   assert.equal(rows.length, 13);
   for (const r of rows) {

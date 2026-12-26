@@ -10,9 +10,11 @@
   <link rel="stylesheet" href="content-v2.css?v=2.0.5">
   <script src="https://unpkg.com/lucide@latest"></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4504023199353060" crossorigin="anonymous"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Wedding catering budget for 50, 100, and 150 guests","description":"A price per guest is a useful starting point. Before comparing caterers, ask what it buys and which required charges will appear on the invoice.","author":{"@type":"Person","name":"Dan Liu","url":"https://freeweddingbudget.com/author"},"datePublished":"2026-06-18","dateModified":"2026-11-16","url":"https://freeweddingbudget.com/blog-catering-budget-guide","mainEntityOfPage":"https://freeweddingbudget.com/blog-catering-budget-guide","publisher":{"@type":"Organization","name":"Wedding Budget Planner"},"image":"https://images.unsplash.com/photo-1482275548304-a58859dc31b7?auto=format&fit=cover&w=1200&q=80"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Wedding catering budget for 50, 100, and 150 guests","description":"A price per guest is a useful starting point. Before comparing caterers, ask what it buys and which required charges will appear on the invoice.","author":{"@type":"Person","name":"Dan Liu","url":"https://freeweddingbudget.com/author"},"datePublished":"2026-06-18","dateModified":"2026-12-26","url":"https://freeweddingbudget.com/blog-catering-budget-guide","mainEntityOfPage":"https://freeweddingbudget.com/blog-catering-budget-guide","publisher":{"@type":"Organization","name":"Wedding Budget Planner"},"image":"https://images.unsplash.com/photo-1482275548304-a58859dc31b7?auto=format&fit=cover&w=1200&q=80"}</script>
 
   <link rel="stylesheet" href="guides-v2.css?v=20261001">
+  <link rel="stylesheet" href="/mini-calc.css?v=20261226">
+  <script defer src="/mini-calc.js?v=20261226"></script>
 </head>
 <body class="practical-guide">
   <header class="top-nav">
@@ -38,12 +40,31 @@
           <div style="width:44px;height:44px;border-radius:50%;background:#be185d;color:white;display:flex;align-items:center;justify-content:center;font-weight:800;">DL</div>
           <div>
             <div style="font-weight:700;color:#1e293b;">Written by <a href="/author">Dan Liu</a></div>
-            <div style="font-size:.85rem;color:var(--text-muted);">Updated <time datetime="2026-11-16">November 16, 2026</time></div>
+            <div style="font-size:.85rem;color:var(--text-muted);">Updated <time datetime="2026-12-26">December 26, 2026</time></div>
           </div>
         </div>
 
 
         <p class="guide-intro">A price per guest is a useful starting point. Before comparing caterers, ask what it buys and which required charges will appear on the invoice.</p>
+        <section class="mini-calc" data-mini-calc="catering" aria-labelledby="calcCatering">
+          <h2 id="calcCatering">Catering cost calculator for 50, 100 or 150 guests</h2>
+          <p>Type the numbers from your own quote. The starting numbers are the fictional example explained below, not market prices.</p>
+          <form>
+            <label>Guests<input type="number" name="guests" value="100" min="0" step="1" inputmode="decimal"></label>
+            <label>Price per guest<input type="number" name="price" value="85" min="0" step="any" inputmode="decimal"></label>
+            <label>Service charge %<input type="number" name="service" value="20" min="0" step="any" inputmode="decimal"></label>
+            <label>Tax %<input type="number" name="tax" value="0" min="0" step="any" inputmode="decimal"></label>
+            <label>Other costs<input type="number" name="other" value="210" min="0" step="any" inputmode="decimal"></label>
+            <label class="mini-calc-check"><input type="checkbox" name="taxService"> Tax is also charged on the service charge</label>
+          </form>
+          <div class="mini-calc-answer" aria-live="polite">
+            <p class="mini-calc-total">Estimated total <strong data-out="total">10,410.00</strong></p>
+            <dl><dt>Food</dt><dd data-out="food">8,500.00</dd><dt>Service charge</dt><dd data-out="service">1,700.00</dd><dt>Tax</dt><dd data-out="tax">0.00</dd><dt>Other costs</dt><dd data-out="other">210.00</dd><dt>Total per guest</dt><dd data-out="perGuest">104.10</dd></dl>
+            <table><caption>The same quote at three guest counts</caption><thead><tr><th scope="col">Guests</th><th scope="col">Total</th><th scope="col">Per guest</th></tr></thead>
+              <tbody><tr><td>50</td><td data-out="total50">5,310.00</td><td data-out="per50">106.20</td></tr><tr><td>100</td><td data-out="total100">10,410.00</td><td data-out="per100">104.10</td></tr><tr><td>150</td><td data-out="total150">15,510.00</td><td data-out="per150">103.40</td></tr></tbody></table>
+          </div>
+          <p class="mini-calc-note">Works in any currency. Tax starts at 0 because it depends on your location, so ask your caterer for the rate and what it applies to. Other costs means one-off items such as staff meals, rentals and delivery, and they stay the same at every guest count here. Nothing you type is saved or sent.</p>
+        </section>
         <section class="guide-checklist" aria-labelledby="guideChecklist">
           <h2 id="guideChecklist">Your starting checklist</h2>
           <ul><li>Use the same guest count, meal, drinks, service style, and rentals for each quote.</li>

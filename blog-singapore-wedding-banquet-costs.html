@@ -10,9 +10,11 @@
   <link rel="stylesheet" href="content-v2.css?v=2.0.5">
   <script src="https://unpkg.com/lucide@latest"></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4504023199353060" crossorigin="anonymous"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Singapore wedding banquet costs: what ++ really adds, from eight hotel price lists","description":"What eight Singapore hotel price lists publish for wedding banquets: per-table and per-person rates, what the ++ adds, the minimum tables that decide which hall you can book, and the extras priced separately.","author":{"@type":"Person","name":"Dan Liu","url":"https://freeweddingbudget.com/author"},"datePublished":"2026-11-06","dateModified":"2026-12-16","url":"https://freeweddingbudget.com/blog-singapore-wedding-banquet-costs","mainEntityOfPage":"https://freeweddingbudget.com/blog-singapore-wedding-banquet-costs","publisher":{"@type":"Organization","name":"Wedding Budget Planner"},"image":"https://images.unsplash.com/photo-1624003974266-7cdbf877ec00?auto=format&fit=cover&w=1200&q=80"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Singapore wedding banquet costs: what ++ really adds, from eight hotel price lists","description":"What eight Singapore hotel price lists publish for wedding banquets: per-table and per-person rates, what the ++ adds, the minimum tables that decide which hall you can book, and the extras priced separately.","author":{"@type":"Person","name":"Dan Liu","url":"https://freeweddingbudget.com/author"},"datePublished":"2026-11-06","dateModified":"2026-12-26","url":"https://freeweddingbudget.com/blog-singapore-wedding-banquet-costs","mainEntityOfPage":"https://freeweddingbudget.com/blog-singapore-wedding-banquet-costs","publisher":{"@type":"Organization","name":"Wedding Budget Planner"},"image":"https://images.unsplash.com/photo-1624003974266-7cdbf877ec00?auto=format&fit=cover&w=1200&q=80"}</script>
 
   <link rel="stylesheet" href="guides-v2.css?v=20261001">
+  <link rel="stylesheet" href="/mini-calc.css?v=20261226">
+  <script defer src="/mini-calc.js?v=20261226"></script>
 </head>
 <body class="practical-guide">
   <header class="top-nav">
@@ -39,12 +41,29 @@
           <div style="width:44px;height:44px;border-radius:50%;background:#be185d;color:white;display:flex;align-items:center;justify-content:center;font-weight:800;">DL</div>
           <div>
             <div style="font-weight:700;color:#1e293b;">Written by <a href="/author">Dan Liu</a></div>
-            <div style="font-size:.85rem;color:var(--text-muted);">Published <time datetime="2026-11-06">November 6, 2026</time> &middot; Updated <time datetime="2026-12-16">December 16, 2026</time></div>
+            <div style="font-size:.85rem;color:var(--text-muted);">Published <time datetime="2026-11-06">November 6, 2026</time> &middot; Updated <time datetime="2026-12-26">December 26, 2026</time></div>
           </div>
         </div>
 
 
         <p class="guide-intro">Singapore hotels quote a wedding banquet per table of ten, or per person, followed by "++". On the five per-table price lists below, the headline runs from S$1,638 to S$2,288 per table, but the ++ adds a 10% service charge and then GST, which is about 20% more than the headline if GST is 9%, and the minimum number of tables ranges from 8 to 30. This guide shows what each hotel published, what the ++ does to the arithmetic, which extras are priced separately, and what to ask before you compare any two.</p>
+        <section class="mini-calc" data-mini-calc="banquet" aria-labelledby="calcBanquet">
+          <h2 id="calcBanquet">Banquet calculator: what ++ really costs</h2>
+          <p>Type the price per table from your own quote. It starts with the S$1,888++ weekday price from Amara Singapore's list, for 20 tables of ten.</p>
+          <form>
+            <label>Price per table<input type="number" name="price" value="1888" min="0" step="any" inputmode="decimal"></label>
+            <label>Tables you need<input type="number" name="tables" value="20" min="0" step="1" inputmode="decimal"></label>
+            <label>Minimum tables<input type="number" name="minimum" value="20" min="0" step="1" inputmode="decimal"></label>
+            <label>Guests per table<input type="number" name="seats" value="10" min="0" step="1" inputmode="decimal"></label>
+            <label>Service charge %<input type="number" name="service" value="10" min="0" step="any" inputmode="decimal"></label>
+            <label>Tax %<input type="number" name="tax" value="9" min="0" step="any" inputmode="decimal"></label>
+          </form>
+          <div class="mini-calc-answer" aria-live="polite">
+            <p class="mini-calc-total">Real total <strong data-out="total">45,274.24</strong></p>
+            <dl><dt>Tables you pay for</dt><dd data-out="billed">20</dd><dt>What the price list suggests</dt><dd data-out="headline">37,760.00</dd><dt>Extra on top</dt><dd data-out="extra">7,514.24</dd><dt>Real cost per table you need</dt><dd data-out="perTable">2,263.71</dd><dt>Real cost per guest</dt><dd data-out="perGuest">226.37</dd></dl>
+          </div>
+          <p class="mini-calc-note">The 9% tax is the GST rate printed in the Andaz document. If you need fewer tables than the minimum, the calculator charges the minimum, which is how a table guarantee usually works. Ask your venue. Drinks, corkage and minimum spends are not included. Nothing you type is saved or sent.</p>
+        </section>
         <section aria-labelledby="guidePlusPlus">
           <h2 id="guidePlusPlus">What ++ adds to a headline price</h2>
           <p>In these documents, "++" means two charges are added after the printed price. The Hilton document says ++ is a 10% service charge and prevailing GST. Amara's says prices are subject to a 10% service charge, then prevailing government taxes, without naming the tax. The Andaz document is the only one that states a rate, at 9% GST. This guide uses 9% for its examples and flags it as an assumption wherever another document is concerned; the order of the charges is also assumed to be the service charge first, then GST on the total.</p>
