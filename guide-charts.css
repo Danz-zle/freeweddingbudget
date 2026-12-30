@@ -1,0 +1,13 @@
+/* Simple bar charts inside the guides. Every bar starts at zero and carries its own label and number. */
+.g-chart { margin:1.5rem 0; padding:1.25rem 1.3rem 1.1rem; border:1px solid #dedbd2; border-radius:16px; background:#fff; color:#22382e; }
+.g-chart figcaption { font-size:1.12rem; font-weight:800; line-height:1.35; }
+.g-chart .g-sub { margin:.2rem 0 .9rem; font-size:.92rem; line-height:1.5; color:#52655a; }
+.g-chart ul { list-style:none; margin:0; padding:0; }
+.g-chart li { display:grid; grid-template-columns:minmax(0,36%) minmax(0,1fr); gap:.9rem; align-items:center; margin:0; padding:.42rem 0; font-size:.95rem; line-height:1.35; }
+.g-chart .g-bar { display:flex; align-items:center; gap:.55rem; }
+.g-chart .g-bar i { flex:none; display:block; height:22px; width:calc((100% - 7.4rem) * var(--v)); min-width:3px; border-radius:0 4px 4px 0; background:#4d7a63; }
+.g-chart .g-hi .g-bar i { background:#b4502f; }
+.g-chart .g-hi { font-weight:700; }
+.g-chart .g-bar b { font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.g-chart .g-note { margin:.8rem 0 0; font-size:.86rem; line-height:1.5; color:#52655a; }
+@media (max-width:760px) { .g-chart { padding:1rem; } .g-chart li { grid-template-columns:1fr; gap:.2rem; padding:.5rem 0; } }
